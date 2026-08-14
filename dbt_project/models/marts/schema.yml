@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: dim_customers
+    description: One row per customer, with lifetime order and revenue summary.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: dim_products
+    description: One row per product (stock code).
+    columns:
+      - name: stock_code
+        tests: [unique, not_null]
+  - name: mart_customer_rfm
+    description: RFM (Recency, Frequency, Monetary) segmentation, one row per customer.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: customer_segment
+        tests:
+          - accepted_values:
+              values: ['Champions', 'Loyal Customers', 'At Risk', 'Lost', 'Needs Attention']

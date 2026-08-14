@@ -1,0 +1,5 @@
+duckdb==0.10.3
+pandas
+ucimlrepo
+dbt-core~=1.7.0
+dbt-duckdb~=1.7.0
